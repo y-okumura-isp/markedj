@@ -4,10 +4,14 @@ import io.github.gitbucket.markedj.rule.Rule;
 import io.github.gitbucket.markedj.token.*;
 
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static io.github.gitbucket.markedj.Utils.*;
 
 public class Lexer {
+
+    private static final Pattern DETAILS_TAG = Pattern.compile("^ *<\\/?(?:details|summary)\\b[^\\n]*\\n*");
 
     protected Options options;
     protected Map<String, Rule> rules = null;
@@ -253,6 +257,17 @@ public class Lexer {
                         }
                     }
                     context.pushToken(new ListEndToken());
+                    continue;
+                }
+            }
+
+            // html
+            {
+                Matcher matcher = DETAILS_TAG.matcher(src);
+                if (matcher.find()) {
+                    String html = matcher.group(0);
+                    src = src.substring(html.length());
+                    context.pushToken(new HtmlToken(html, false));
                     continue;
                 }
             }

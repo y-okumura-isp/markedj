@@ -208,15 +208,35 @@ public class MarkedTest {
     public void testDetailsTag() throws Exception {
         String result = Marked.marked(
 		"<details>\n" +
-		"<summary>sample title<summary>\n" +
+		"<summary>sample title</summary>\n" +
 		"long long text\n" +
 		"</details>\n");
 
 	assertEquals(
-		"<p><details>\n" +
-		"<summary>sample title<summary>\n" +
-		"long long text\n" +
-		"</details></p>\n",
+		"<details>\n" +
+		"<summary>sample title</summary>\n" +
+		"<p>long long text</p>\n" +
+		"</details>\n",
+		result);
+    }
+
+    @Test
+    public void testDetailsCodeBlock() throws Exception {
+        String result = Marked.marked(
+		"<details>\n" +
+		"<summary>sample title</summary>\n" +
+		"\n" +
+		"```java\n" +
+		"private List<Object> params = new ArrayList<>();\n" +
+		"```\n" +
+		"</details>\n");
+
+	assertEquals(
+		"<details>\n" +
+		"<summary>sample title</summary>\n" +
+		"<pre><code class=\"lang-java hljs\">private List&lt;Object&gt; params = new ArrayList&lt;&gt;();\n" +
+		"</code></pre>\n" +
+		"</details>\n",
 		result);
     }
 
